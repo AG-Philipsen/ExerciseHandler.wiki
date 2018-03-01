@@ -37,7 +37,7 @@ Afterwards, open the `TexLocaldefs.tex` file and fill it out.
 Most of information shall be put in the `%__DEFINITIONS__%` block and it will be used to compose the header of the documents.
 Read [here](https://github.com/AG-Philipsen/ExerciseHandler/wiki/How-it-works#behindScene) for more information about the `%__XXX__%` blocks.
 
-:warning: Never edit or delete such blocks :heavy_exclamation_mark:
+:warning: &nbsp; Never edit or delete such blocks :heavy_exclamation_mark:
 
 Possible languages to be passed to the `babel` package in the `\PassOptionsToPackage{language}{babel}` line are
 * `british` :uk: &nbsp;&nbsp; `american` :us: &nbsp;&nbsp; or more generally `english` 
@@ -45,7 +45,7 @@ Possible languages to be passed to the `babel` package in the `\PassOptionsToPac
 * `french` :fr:
 * `italian` :it:
 
-:warning: If you use :uk: or :us:, be sure to have at least version 1.7a of package `translations`.
+:warning: &nbsp; If you use :uk: or :us:, be sure to have at least version 1.7a of package `translations`.
 
 <a name="mainOptions" />
 
@@ -63,7 +63,7 @@ Then a new *empty* exercise file and a new corresponding *empty* solution file a
 Here, *empty* does not mean completely blank.
 The new exercise and solution files contain four `%__XXX__%` blocks, whose meaning will be discussed [later](https://github.com/AG-Philipsen/ExerciseHandler/wiki/How-it-works#behindScene).
 
-:warning: Never edit or delete such blocks :heavy_exclamation_mark:
+:warning: &nbsp; Never edit or delete such blocks :heavy_exclamation_mark:
 
 In the `%__BODY__%` block, either the `exercise` or the `solution` LaTeX environment is contained.
 It is here where the user should add the exercise or solution text.
