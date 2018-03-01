@@ -6,7 +6,7 @@
 ***
 
 
-The `Exercise Handler` is a `bash` script which takes care of all operations required to typeset LaTeX documents related to a lecture.
+The `Exercise Handler` is a `bash` script which takes care of all operations required to typeset LaTeX documents related to a lecture's tutorial.
 Once set it up correctly, the user needs only to write exercises and solutions and the remaining tasks can be accomplished invoking the script using its command line options.
 This already suggests to use an alias like
 ```bash
@@ -25,7 +25,7 @@ Many folders and some files will be created.
 |       **`Exercises`**                  | Pool of all exercises of the lecture. |
 |       **`Figures`**                    | Any figure of any pdf shall be put here. |
 |       **`FinalExams`**                 | This folder contains the final exams and their solutions. |
-|       **`FinalExerciseSheets`**        | Handed out exiercise sheets. |
+|       **`FinalExerciseSheets`**        | Handed out exercise sheets. |
 |       **`FinalSolutionSheets`**        | Finalized solutions of the exercise sheets. |
 |       **`PresenceSheets`**             | Folder for automatically produced presence sheets. |
 |       **`Solutions`**                  | Pool of solutions of exercises. |
@@ -77,15 +77,15 @@ Try to use them and check out how they are typeset in the pdf.
 The options `-E`, `-S` and `-X` produce an exercise sheet, a solution sheet and an exam, respectively.
 Unless the `-f` secondary option is specified, the sheet is produced and opened, but it is stored in the **tmp** folder.
 This should be the way to have a look to what has been produced up to a certain point in the sheet typesetting.
-When the sheet is considered final, run again the `Exercise Handler` adding the `-f` option and you will then finalise your sheet, saving it in the correspondent folder.
+When the sheet is considered final, run again the `Exercise Handler` adding the `-f` option and you will then finalise your sheet, saving it in the corresponding folder.
 From this point on, modifications to it should be done using the `-x` and `-n` options.
 
 Remember that, without using the `-n` option, a new exercise/exam sheet will have the first availabe number after those already finalized, while a new solution sheet will refer to the last produced exercise sheet.
 
 ### Make a presence sheet
 
-After having provided the names of the students one per line in the `**PresenceSheets**/students` file, the `-P` option produces a table to be used to register the presence of students in a tutorial.
-This functionality could be used alone and the `Exercise Handler` could be a tool to produce the presence sheets during the semester by a tutor, whose only task is to give a tutorial.
+After having provided the names of the students one per line in the `students` file included in the **`PresenceSheets`** folder, the `-P` option produces a table to be used to register the presence of students in a tutorial.
+This functionality could be used alone and the `Exercise Handler` could be a tool to produce the presence sheets during the semester by a tutor whose only task is to give a tutorial.
 
 The commands `\hideSignatureColumnInPresenceSheet` and `\hideExercisesColumnInPresenceSheet` in the `TexLocaldefs.tex` file can be used to customise the presence sheet appearance.
 
@@ -97,11 +97,11 @@ The column with the exercise is thought as a way to keep track of the students s
 ## What to do if the compilation fails?
 
 It can happen that errors occur during the LaTeX compilation.
-In this case you will get en error with already some instructions by the `Exercise Handler`.
+In this case you will get an error with already some instructions by the `Exercise Handler`.
 In this case, all the LaTeX files are left in a temporary folder in the **`tmp`** folder, which can be used to investigate the problem.
-You can have a look to the `.log` file or simply change into it and try to interactively compile the main LaTeX file.
+You can have a look to the `.log` file or simply modify the LaTeX files in this folder and try to interactively compile the main LaTeX file.
 
-If you loaded packages in different exercises and/or in the `TexLocaldefs.tex` file , consider potential conflicts arising from them.
+If you loaded packages in different exercises and/or in the `TexLocaldefs.tex` file, consider potential conflicts arising from them.
 Continue reading the following section to have more information about this point.
 
 
@@ -154,7 +154,7 @@ Moreover, if a change of the layout implied a change of the `bash` code, it woul
 Therefore, we decided to associate a *LaTeX theme* to the lecture, which contains all the LaTeX commands used in the documents production.
 In this way, extensive customisations are possible, having *only* to respect the commands signature ([here](https://github.com/AG-Philipsen/ExerciseHandler/wiki/The-LaTeX-theme) you can find a detailed description).
 When the [setup](https://github.com/AG-Philipsen/ExerciseHandler/wiki/How-it-works#setup) of the script is run, the theme is copied to the lecture folder.
-The user can provide her/his own them using the `-t` option, but if none is specified a default one provided together with the `Exercise Handler` is used.
+The user can provide her/his own theme using the `-t` option, but if none is specified a default one provided together with the `Exercise Handler` is used.
 It is of course possible to use the default theme as starting point for later modifications.
 
 Now, as it can be easily imagined, a theme will contain some LaTeX definitions, which in turn could need some packages to be loaded.
@@ -180,7 +180,7 @@ Keep in mind that the packages loaded in the `%__PACKAGES__%` blocks are collect
 On the other hand, it is hard to imagine that, to prepare exercises and solutions for a lecture, many fancy packages are required in different files.
 However, if a conflict occurs, you have always the maybe not ideal solution to move the involved packages to the `TexLocaldefs.tex` file, in the correct order.
 
-We are still considering to implement some automatic reordering of the packages, but we are not yet fully convinced that it is a sensible thing to do.
+We are still considering to implement some optional automatic reordering of the packages, but we are not yet fully convinced that it is a sensible thing to do.
 The main worry comes from the fact that some third party change in future could invalidate some of our reordering, making the `Exercise Handler` potentially break the user code.
 And in such a case the user should change the `bash` code in order to fix the situation.
 
@@ -189,4 +189,4 @@ And in such a case the user should change the `bash` code in order to fix the si
 
 In case you wish or need to deepen into the implementation, we are confident enough to say that it should not be hard to read the `bash` code.
 Start with the `ExerciseHandler.bash` file and then refer to `ProduceSheet.bash`.
-At this point you should have an overview of what happens underneath and you can start to have a look to what single `bash` functions do.
+At this point you should have an overview of what happens underneath and you could start to have a look to what single `bash` functions do.
