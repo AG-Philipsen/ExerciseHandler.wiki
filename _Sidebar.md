@@ -1,0 +1,7 @@
+## Exercise Handler
+
+[Home](https://github.com/AG-Philipsen/ExerciseHandler/wiki)
+
+[General overview](https://github.com/AG-Philipsen/ExerciseHandler/wiki/How-it-works)
+
+[The LaTeX theme](https://github.com/AG-Philipsen/ExerciseHandler/wiki/The-LaTeX-theme)
