@@ -48,7 +48,7 @@ The macro `\exerciseSheetSubtitlePrefix` defined in the `TexLocaldefs.tex` file 
 * `\ExamCoverPage{}{}`  
 This command needs the number of exercises in the exam as first argument and a comma-separated list of scores as second argument.
 The `Exercise Handler` deduces them from the exercise files for the exam (read about the arguments of the `exercise` environment further below).
-The macros `\examDuration`, `\examDate`, `\examRules` and `\myEveryEvenRowColor` defined in the `TexLocaldefs.tex` file are meant to be used here.
+The macros `\examDuration`, `\examDate`, `\examRules`, `\makeBinaryExam` and `\myEveryEvenRowColor` defined in the `TexLocaldefs.tex` file are meant to be used here.
 
 * `\PresenceSheet{}{}{}{}{}`  
 This command automatically builds the table for the presence sheet.
