@@ -12,6 +12,14 @@ This already suggests to use an alias like
 ```bash
 alias ExerciseHandler='/global/path/to/ExerciseHandler.bash'
 ```
+### Important remark:
+
+Never change the structure folder or rename files created in the setup phase.
+This would break most of the functionality, leading to undesired situations.
+Please, avoid also to rename exercise and/or solution files.
+This would break some functionality and potentially lead to some unexpected behaviour of the code.
+Renaming an exercise file before having used it in a final sheet should be harmless, though (on constraint that the solution file is renamed in the same way).
+If you, instead, really need to rename a file that has been used in a final sheet, consider to remove and produce again such a final sheet (after having renamed the exercise **and** the solution file in the same way).
 
 <a name="setup" />
 
