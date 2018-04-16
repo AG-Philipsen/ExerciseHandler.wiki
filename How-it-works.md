@@ -12,14 +12,16 @@ This already suggests to use an alias like
 ```bash
 alias ExerciseHandler='/global/path/to/ExerciseHandler.bash'
 ```
-### Important remark:
+### Important remarks:
 
-Never change the structure folder or rename files created in the setup phase.
+Never change the folder structure or rename files created in the setup phase.
 This would break most of the functionality, leading to undesired situations.
 Please, avoid also to rename exercise and/or solution files.
 This would break some functionality and potentially lead to some unexpected behaviour of the code.
 Renaming an exercise file before having used it in a final sheet should be harmless, though (on constraint that the solution file is renamed in the same way).
 If you, instead, really need to rename a file that has been used in a final sheet, consider to remove and produce again such a final sheet (after having renamed the exercise **and** the solution file in the same way).
+
+A related remark concerns the usage of Version Control Systems in your `lecture folder` and how to ensure that the `Exercise Handler` properly works on any clone of such folder. You need to make sure that the auxiliary hidden files `.exercises.log` and `.exam.log`, respectively in the `FinalExerciseSheets` and `FinalExams` subfolders, are tracked. To cope with errors due to an incomplete folder structure in some clone of your `lecture folder` it will, instead, be enough to run the setup also there, so you will not need to track folders until they stay empty.
 
 <a name="setup" />
 
