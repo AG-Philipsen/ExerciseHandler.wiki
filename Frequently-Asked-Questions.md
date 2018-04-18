@@ -54,7 +54,7 @@ The example above would become
 
 There is still an aspect that is not ideal.
 If we change the language passed to `babel` we need to change also the new `\cref` commands and this could be annoying.
-This can be avoided using the following code
+This can be avoided using the following code (guaranteed to work for versions > 1.0)
 ```Tex
 \crefname{Exercise}{\translate{exercise}}{\translate{exercises}}
 \Crefname{Exercise}{\Translate{exercise}}{\Translate{exercises}}
