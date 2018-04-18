@@ -28,7 +28,7 @@ and then use it in another `exercise` or `solution` environment as
     %More text
 \end{exercise}
 ```
-where the `\ref{exercise:cool}` will be substituted by the correspondent number.
+where the `\ref{exercise:cool}` will be substituted by the corresponding number.
 
 Despite this already may satisfy most of the needs, `LaTeX` users often facilitate their life with references using external packages.
 Probably the most used one is [`cleveref`](https://ctan.org/pkg/cleveref?lang=en), which provide a clever way to make cross references, mainly taking over the task of understanding what is being referenced.
