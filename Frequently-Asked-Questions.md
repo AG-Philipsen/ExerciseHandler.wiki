@@ -1,0 +1,89 @@
+1. <a href="#crossreference">How may I do cross-references to different exercises or solutions?</a>
+1. <a href="#cleveref-language">Why doesn't `cleveref` respect the language set as option passed to `babel`?</a>
+<!--
+1. <a href="#"></a>
+1. <a href="#"></a>
+-->
+
+***
+
+Since it could be that the Wiki documentation leaves some questions open, we collected here a set of hopefully useful questions, intended to help in the usage of the `ExerciseHandler`.
+
+<a name="crossreference" />
+
+### How may I do cross-references to different exercises or solutions?
+
+`LaTeX` is very powerful and creating cross-references to new user-defined environments should be straightforward.
+In particular, then, it is easy to refer to different exercises or solutions which appear in the **same** sheet.
+A very basic way to do so is to create a label to the `exercise` or to the `solution` environment
+```Tex
+\begin{exercise}[Cool exercise][5] \label{exercise:cool}
+    %Exercise text
+\end{exercise}
+```
+and then use it in another `exercise` or `solution` environment as
+```Tex
+\begin{solution}[Cool solution]
+    As it was remarked in exercise~\ref{exercise:cool}, % ...
+    %More text
+\end{exercise}
+```
+where the `\ref{exercise:cool}` will be substituted by the correspondent number.
+
+Despite this already may satisfy most of the needs, `LaTeX` users often facilitate their life with references using external packages.
+Probably the most used one is [`cleveref`](https://ctan.org/pkg/cleveref?lang=en), which provide a clever way to make cross references, mainly taking over the task of understanding what is being referenced.
+For example, a reference to a section which could look like `section~\ref{sec:cool}` or even better as `\sectionname~\ref{sec:cool}`, could be replaced using `cleveref` by `\cref{sec:cool}` and it would lead to the same result in the document.
+Of course, if dealing with user defined environments, `cleveref` cannot be so smart to know what the user implemented and wishes.
+Nevertheless, it offers the commands `\crefname` and `\Crefname` to set new names to be used in cross references.
+The second one is just a variation of the first, which is automatically used e.g. at the beginning of sentences.
+Therefore, it is enough to add to the `%__DEFINITIONS__%` block of your `TexLocaldefs.tex` file, for example, the lines
+```Tex
+\crefname{Exercise}{exercise}{exercises} % 1st argument fixed (name of the counter), 
+\Crefname{Exercise}{Exercise}{Exercises} % 2nd and 3rd are the sigular and plural 
+\crefname{Solution}{solution}{solutions} % names to be used in the text by \cref 
+\Crefname{Solution}{Solution}{Solutions} % and \Cref, respectively.
+```
+to be able to refer to exercises and solutions simply as `\cref{label-name}`.
+The example above would become
+```Tex
+\begin{solution}[Cool solution]
+    As it was remarked in \cref{exercise:cool}, % ...
+    %More text
+\end{exercise}
+```
+
+There is still an aspect that is not ideal.
+If we change the language passed to `babel` we need to change also the new `\cref` commands and this could be annoying.
+This can be avoided using the following code
+```Tex
+\crefname{Exercise}{\translate{exercise}}{\translate{exercises}}
+\Crefname{Exercise}{\Translate{exercise}}{\Translate{exercises}}
+\crefname{Solution}{\translate{solution}}{\translate{solutions}}
+\Crefname{Solution}{\Translate{solution}}{\Translate{solutions}}
+```
+where the `\translate` and `\Translate` commands are part of the `Exercise Handler` code.
+
+**Side remark:** `cleveref` should be loaded after `hyperref` and you could be worried about packages conflicts.
+Indeed, to load and use `hyperref` is not a good idea for two reasons.
+First, because it will probably not add so much to the typical work done during the semester and, second, because it is by far the most problematic package regarding compatibility with other packages.
+Go [here](https://github.com/AG-Philipsen/ExerciseHandler/wiki/How-it-works#package-conflicts-and-package-order) to read more about it.
+
+
+<a name="cleveref-language" />
+
+### Why doesn't `cleveref` respect the language set as option passed to `babel`?
+
+In principle, this is perfectly normal, because the package `cleveref` does not automatically detect what is going on around when it is loaded.
+Moreover, writing `\PassOptionsToPackage{language}{babel}` in the `TexLocaldefs.tex` file just set the `language` as option for the `babel` package, nothing more.
+To tell `cleveref` which language to use, it is enough to add `\PassOptionsToPackage{language}{cleveref}` to the `TexLocaldefs.tex` file in the `%__OPTIONS__%` block.
+
+If you are wondering if there is a way to just set the language *globally* as you would have done passing the `language` to the `\documentclass` as optional parameter in a standard `LaTeX` document, the answer is yes, there is, but it is neither very straightforward to achieve nor really encouraged.
+Despite the fact `LaTeX` provides the command `\PassOptionsToClass`, this will pass an option to the `documentclass` and it will not set a global option, i.e. an option passed to all packages.
+An alternative could be to set directly the internal name with something like
+```Tex
+\makeatletter
+    \def\@classoptionslist{language}
+\makeatother
+```
+but this will hide possible `documentclass` options hard-coded in the `Exercise Handler` and, therefore, it is not encouraged.
+There could be smarter ways to achieve the same, but a line like `\PassOptionsToPackage{language}{package}` for each package that need a language specification is definitely reasonable to have.
