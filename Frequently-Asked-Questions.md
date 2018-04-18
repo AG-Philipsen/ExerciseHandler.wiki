@@ -1,5 +1,5 @@
 1. <a href="#crossreference">How may I do cross-references to different exercises or solutions?</a>
-1. <a href="#cleveref-language">Why doesn't `cleveref` respect the language set as option passed to `babel`?</a>
+1. <a href="#cleveref-language">Why doesn't `cleveref` use the language set as option to `babel`?</a>
 <!--
 1. <a href="#"></a>
 1. <a href="#"></a>
@@ -71,7 +71,7 @@ Go [here](https://github.com/AG-Philipsen/ExerciseHandler/wiki/How-it-works#pack
 
 <a name="cleveref-language" />
 
-### Why doesn't `cleveref` respect the language set as option passed to `babel`?
+### Why doesn't `cleveref` use the language set as option to `babel`?
 
 In principle, this is perfectly normal, because the package `cleveref` does not automatically detect what is going on around when it is loaded.
 Moreover, writing `\PassOptionsToPackage{language}{babel}` in the `TexLocaldefs.tex` file just set the `language` as option for the `babel` package, nothing more.
