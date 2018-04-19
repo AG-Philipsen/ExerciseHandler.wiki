@@ -91,7 +91,7 @@ There could be smarter ways to achieve the same, but a line like `\PassOptionsTo
 
 
 
-<a name="#date-specification" />
+<a name="date-specification" />
 
 ### Is there a way to automatically put dates in the sheet subtitle?
 
