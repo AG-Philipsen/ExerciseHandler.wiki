@@ -1,7 +1,7 @@
 1. <a href="#crossreference">How may I do cross-references to different exercises or solutions?</a>
 1. <a href="#cleveref-language">Why doesn't `cleveref` use the language set as option to `babel`?</a>
+1. <a href="#date-specification">Is there a way to automatically put dates in the sheet subtitle?</a>
 <!--
-1. <a href="#"></a>
 1. <a href="#"></a>
 -->
 
@@ -69,6 +69,7 @@ First, because it will probably not add so much to the typical work done during 
 Go [here](https://github.com/AG-Philipsen/ExerciseHandler/wiki/How-it-works#package-conflicts-and-package-order) to read more about it.
 
 
+
 <a name="cleveref-language" />
 
 ### Why doesn't `cleveref` use the language set as option to `babel`?
@@ -87,3 +88,51 @@ An alternative could be to set directly the internal name with something like
 ```
 but this will hide possible `documentclass` options hard-coded in the `Exercise Handler` and, therefore, it is not encouraged.
 There could be smarter ways to achieve the same, but a line like `\PassOptionsToPackage{language}{package}` for each package that need a language specification is definitely reasonable to have.
+
+
+
+<a name="#date-specification" />
+
+### Is there a way to automatically put dates in the sheet subtitle?
+
+If you are looking for a functionality of the `Exercise Handler`, there is none.
+But this is due to the fact that the powerful Linux command `date` can be used directly from the command line to specify the value of the `-p` option.
+This means that, supposing to have `\def\exerciseSheetSubtitlePrefix{}` in the `TexLocaldefs.tex` file, writing
+```Bash
+-p "$(date -d "next Monday" +'%d.%m.%Y')"
+```
+on the command line will print `23.04.2018` in the `pdf` file (if given on the 19 April 2018, for example).
+
+Maybe you are not a `bash` expert and now you are wondering what it is going on... well, no panic, it is simple, but more important it is not needed to know it in detail.
+The only useful piece of information for you is that between the single quotes `+''` you can use tokens to express part of the date. Here an incomplete, but maybe sufficient list.
+
+| Token  | Description |
+| :---:  | :---------: |
+|  `%a`  | Locale's abbreviated weekday name (e.g. `Sun`) |
+|  `%A`  | Locale's full weekday name (e.g. `Sunday`) |
+|  `%d`  | Day of the month (e.g. `01`) |
+|  `%b`  | Locale's abbreviated month name (e.g. `Jan`) |
+|  `%B`  | Locale's full month name (e.g. `January`) |
+|  `%m`  | Month (e.g. `08`) |
+|  `%y`  | Last two digits of year (e.g. `18`) |
+|  `%Y`  | Full year (e.g. `2018`) |
+|  `%W`  | Week number of year, with Monday as first day of week (`00` to `53`) |
+|  `%x`  | Locale's date representation (e.g. `23/04/18`) |
+
+Refer to `man date` for more information.
+Of course, you are free to combine them with a separator that you wish, e.g. `+'%d/%m/%Y'` or `+'%d %B %Y'`.
+
+Another cool aspect of the command date is that it supports many different values of the option `-d`.
+Here a list of examples with the result on the right giving the command on the left on the 19 April 2018.
+```Bash
+date -d "today" +'%A'                                # Thursday
+date -d "tomorrow" +'%d/%m/%Y'                       # 20/04/2018
+date -d "Tuesday next week" +'%d %B'                 # 01 May
+date -d "next Tuesday +7 days" +'%d %B'              # 01 May
+date -d "Thursday next week +7 days" +'%a %d %b %y'  # Thu 03 May 18
+```
+
+For the curious reader, here an explanation of the syntax used above in the value specification of the `-p` option.
+* The external double quotation mark `" "` are used to specify a string which contains spaces and to be able to get `bash` syntax in it interpreted as such.
+* The `$(command)` is the bash command substitution syntax. It means, run `command` and put its output there.
+* The rest is simply the usage of the command `date` with the `-d` option and the format specification `+''`.
