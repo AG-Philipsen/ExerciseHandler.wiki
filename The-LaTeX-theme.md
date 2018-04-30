@@ -60,9 +60,9 @@ The exercise environment has two optional arguments to specify, respectively, a 
 The latter should be just a number and any decoration (e.g. the word *points*) should be added in the theme.
 The theme should contain a counter, which is used and incremented in this environment.
 
-* `\begin{solution}[] \end{solution}`  
-Except from the second argument, the `solution` environment is completely analogous to the `exercise` one.
-
+* `\begin{solution}[][] \end{solution}`  
+The `solution` environment is completely analogous to the `exercise` one.  
+<sub>**Note:** The second optional parameter of the `solution` environment is available in versions `> 1.0`. </sub>
 
 ## Traslations in the theme
 

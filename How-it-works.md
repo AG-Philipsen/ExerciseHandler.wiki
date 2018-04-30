@@ -77,10 +77,11 @@ The new exercise and solution files contain four `%__XXX__%` blocks, whose meani
 
 In the `%__BODY__%` block, either the `exercise` or the `solution` LaTeX environment is contained.
 It is here where the user should add the exercise or solution text.
-Optional argument(s) can be passed to these environments.
-A first optional argument, which can be passed to both of them, is a string which plays the role of a subtitle.
-The `exercise` environment accepts a second optional argument, which should be the score associated to the exercise (as pure number).
+Optional arguments can be passed to these environments.
+A first optional argument is a string which plays the role of a subtitle, while a second optional argument may be used to assign a score to the exercise (as pure number).
 Try to use them and check out how they are typeset in the pdf.
+
+<sub>**Note:** The second optional parameter of the `solution` environment is available in versions `> 1.0`. </sub>
 
 ### Typeset a sheet
 
