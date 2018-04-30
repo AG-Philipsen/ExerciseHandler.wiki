@@ -99,13 +99,14 @@ Then in the file solution `tex` file we will have something like
 
 
 %__BEGIN_DEFINITIONS__%
-\externaldocument[EX-]{/global/path/to/FinalExerciseSheets/ExerciseSheet_03/ExerciseSheet_03}
+\externaldocument[EX-]{/path/to/FinalExerciseSheets/ExerciseSheet_03/ExerciseSheet_03}
 %__END_DEFINITIONS__%
 
 
 %__BEGIN_BODY__%
 \begin{solution}
-    External reference to eq.~\ref{EX-eq:cool} or, even better, to \cref{EX-eq:cool} in the exercise.
+    External reference to eq.~\ref{EX-eq:cool} or,
+    even better, to \cref{EX-eq:cool} in the exercise.
 \end{solution}
 %__END_BODY__%
 ```
