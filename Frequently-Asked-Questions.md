@@ -1,4 +1,5 @@
 1. <a href="#crossreference">How may I do cross-references to different exercises or solutions?</a>
+1. <a href="#external-refs">How may I refer to labels in other final sheets?</a>
 1. <a href="#cleveref-language">Why doesn't `cleveref` use the language set as option to `babel`?</a>
 1. <a href="#date-specification">Is there a way to automatically put dates in the sheet subtitle?</a>
 <!--
@@ -54,7 +55,7 @@ The example above would become
 
 There is still an aspect that is not ideal.
 If we change the language passed to `babel` we need to change also the new `\cref` commands and this could be annoying.
-This can be avoided using the following code (guaranteed to work for versions > 1.0)
+This can be avoided using the following code (guaranteed to work for versions `> 1.0`)
 ```Tex
 \crefname{Exercise}{\translate{exercise}}{\translate{exercises}}
 \Crefname{Exercise}{\Translate{exercise}}{\Translate{exercises}}
@@ -67,6 +68,48 @@ where the `\translate` and `\Translate` commands are part of the `Exercise Handl
 Indeed, to load and use `hyperref` is not a good idea for two reasons.
 First, because it will probably not add so much to the typical work done during the semester and, second, because it is by far the most problematic package regarding compatibility with other packages.
 Go [here](https://github.com/AG-Philipsen/ExerciseHandler/wiki/How-it-works#package-conflicts-and-package-order) to read more about it.
+
+
+
+<a name="external-refs" />
+
+### How may I refer to labels in other final sheets?
+
+In `LaTeX` it is possible and definitely trivial to refer to labels created via the `\label` command in different source files.
+It is sufficient to access the correct information in the `.aux` file of the external source and to use it properly.
+Fortunately, the [`xr`](https://ctan.org/pkg/xr) packages does this for us and it provides a very handy command to be used in the preable to get access to labels of a different file.
+After having loaded the package via `\usepackage{xr}` either in one exercise/solution or in the `TexLocaldefs.tex` file, you can add (guaranteed to work for versions `> 1.0`)
+```Tex
+\externaldocument[prefix]{externalFile}
+```
+to the `%__DEFINITIONS__%` block of the exercise/solution where you want to refer to the labels of the external file, in order to be ready to refer to them.
+Here, the `prefix` is an optional prefix, which is useful if you have identical label names in different files.
+If you give this optional parameter, then all the labels in the external file will have to be referred prepending the `prefix` to the label name in the `\ref` command.
+
+Please, notice that it is highly encouraged to **use a global path** as `externalFile` in order to avoid problems due to what the `Exercise Handler` does underneath.
+
+Probably an example might help to clarify the way to go in practice.
+Imagine to have in one exercise of the final sheet number 3 an equation which has a label `\label{eq:cool}`.
+We want to refer to it in the solution sheet.
+Then in the file solution `tex` file we will have something like
+```Tex
+%__BEGIN_PACKAGES__%
+\usepackage{xr}
+%__END_PACKAGES__%
+
+
+%__BEGIN_DEFINITIONS__%
+\externaldocument[EX-]{/global/path/to/FinalExerciseSheets/ExerciseSheet_03/ExerciseSheet_03}
+%__END_DEFINITIONS__%
+
+
+%__BEGIN_BODY__%
+\begin{solution}
+    External reference to eq.~\ref{EX-eq:cool} or, even better, to \cref{EX-eq:cool} in the exercise.
+\end{solution}
+%__END_BODY__%
+```
+where the exernal file is given *without* extension.
 
 
 
