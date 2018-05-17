@@ -1,3 +1,4 @@
+1. <a href="#backward-compatible">I pulled and I cannot compile any more old files. Why?</a>
 1. <a href="#crossreference">How may I do cross-references to different exercises or solutions?</a>
 1. <a href="#external-refs">How may I refer to labels in other final sheets?</a>
 1. <a href="#cleveref-language">Why doesn't `cleveref` use the language set as option to `babel`?</a>
@@ -9,6 +10,35 @@
 ***
 
 Since it could be that the Wiki documentation leaves some questions open, we collected here a set of hopefully useful questions, intended to help in the usage of the `ExerciseHandler`.
+
+
+<a name="backward-compatible" />
+
+### I pulled and I cannot compile any more old files. Why?
+
+Not all changes guarantee backward compatibility and the natural evolution of any software may require breaking changes.
+We always try to limit them, but it is not always possible.
+Here some information to help the user to stay up-to-date.
+
+#### Between version 1.0 and following one
+
+:boom: **2e790fd05a6662ec10281915ec262e00e404970b** :boom: On `17.05.2018` the commands `\translate` and `\Translate` were renamed to `\EH@translate` and `\EH@Translate`, respectively.
+This was done to avoid conflicts with the `translator` package, often loaded by common packages, like `siunitx`.
+As side effect, all previous `LaTeX` code using the old version of these commands has been broken, but a simple replacement is enough to fix it.
+```Tex
+%Change \translate{...} to
+\makeatletter
+  \EH@translate{...}
+\makeatother
+
+%Change \Translate{...} to
+\makeatletter
+  \EH@Translate{...}
+\makeatother
+```
+If you pulled after this change, you also need either to replace your `ThemeInUse.tex` file with the updated version, if you are using one of the distributed ones, or to rename the commands in your `ThemeInUse.tex` file, if you are using a customised theme.  
+
+
 
 <a name="crossreference" />
 
@@ -57,12 +87,14 @@ There is still an aspect that is not ideal.
 If we change the language passed to `babel` we need to change also the new `\cref` commands and this could be annoying.
 This can be avoided using the following code (guaranteed to work for versions `> 1.0`)
 ```Tex
-\crefname{Exercise}{\translate{exercise}}{\translate{exercises}}
-\Crefname{Exercise}{\Translate{exercise}}{\Translate{exercises}}
-\crefname{Solution}{\translate{solution}}{\translate{solutions}}
-\Crefname{Solution}{\Translate{solution}}{\Translate{solutions}}
+\makeatletter
+  \crefname{Exercise}{\EH@translate{exercise}}{\EH@translate{exercises}}
+  \Crefname{Exercise}{\EH@Translate{exercise}}{\EH@Translate{exercises}}
+  \crefname{Solution}{\EH@translate{solution}}{\EH@translate{solutions}}
+  \Crefname{Solution}{\EH@Translate{solution}}{\EH@Translate{solutions}}
+\makeatother
 ```
-where the `\translate` and `\Translate` commands are part of the `Exercise Handler` code.
+where the `\EH@translate` and `\EH@Translate` commands are part of the `Exercise Handler` code.
 
 **Side remark:** `cleveref` should be loaded after `hyperref` and you could be worried about packages conflicts.
 Indeed, to load and use `hyperref` is not a good idea for two reasons.
