@@ -22,7 +22,7 @@ Here some information to help the user to stay up-to-date.
 
 #### Between version 1.0 and following one
 
-:boom: **2e790fd05a6662ec10281915ec262e00e404970b** :boom: On `17.05.2018` the commands `\translate` and `\Translate` were renamed to `\EH@translate` and `\EH@Translate`, respectively.
+:boom: [**2e790fd**](https://github.com/AG-Philipsen/ExerciseHandler/commit/2e790fd05a6662ec10281915ec262e00e404970b) :boom: On `17.05.2018` the commands `\translate` and `\Translate` were renamed to `\EH@translate` and `\EH@Translate`, respectively.
 This was done to avoid conflicts with the `translator` package, often loaded by common packages, like `siunitx`.
 As side effect, all previous `LaTeX` code using the old version of these commands has been broken, but a simple replacement is enough to fix it.
 ```Tex
