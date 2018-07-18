@@ -58,7 +58,8 @@ The macros `\myEveryEvenRowColor`, `\hideSignatureColumnInPresenceSheet` and `\h
 * `\begin{exercise}[][] \end{exercise}`  
 The exercise environment has two optional arguments to specify, respectively, a title and a score for the exercise.
 The latter should be just a number and any decoration (e.g. the word *points*) should be added in the theme.
-The theme should contain a counter, which is used and incremented in this environment.
+The theme should contain a counter, which is used and incremented in this environment.  
+<sub>**Note:** In versions `> 1.0` the score for the exam can be also in the format `2+7+11=20`, instead of a simple integer. </sub>
 
 * `\begin{solution}[][] \end{solution}`  
 The `solution` environment is completely analogous to the `exercise` one.  
