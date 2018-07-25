@@ -2,6 +2,7 @@
 1. <a href="#crossreference">How may I do cross-references to different exercises or solutions?</a>
 1. <a href="#external-refs">How may I refer to labels in other final sheets?</a>
 1. <a href="#cleveref-language">Why doesn't `cleveref` use the language set as option to `babel`?</a>
+1. <a href="#fix-complex">How should I fix a final sheet removing or adding an exercise?</a>
 1. <a href="#date-specification">Is there a way to automatically put dates in the sheet subtitle?</a>
 <!--
 1. <a href="#"></a>
@@ -164,6 +165,19 @@ An alternative could be to set directly the internal name with something like
 ```
 but this will hide possible `documentclass` options hard-coded in the `Exercise Handler` and, therefore, it is not encouraged.
 There could be smarter ways to achieve the same, but a line like `\PassOptionsToPackage{language}{package}` for each package that need a language specification is definitely reasonable to have.
+
+
+
+<a name="fix-complex" />
+
+### How should I fix a final sheet removing or adding an exercise?
+
+In our experience, this case is quite rare and we never had the need to add some automatic functionality to deal with it.
+We recognise, though, that it might happen to have to remove or add an exercise to an already finalised sheet and, therefore, we would like to point out how to proceed.  
+The basic idea is to remove by hand the finalised sheet (and the correspondent solution is existing) and to typeset it (or them) again.
+Just go into the correct `Final[...]` folder(s) and remove the subfolder(s) containing your to-be-fixed sheet(s).
+Then go back to the main folder and use the `ExerciseHandler` to produce them again (this time with the correct exercises in them).  
+Note than, since using the option `-x` makes any specified exercise number be ignored, the same result cannot be achieved with the `-e` option.
 
 
 
