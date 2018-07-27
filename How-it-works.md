@@ -12,7 +12,7 @@ This already suggests to use an alias like
 ```bash
 alias ExerciseHandler='/global/path/to/ExerciseHandler.bash'
 ```
-### Important remarks:
+## Important remarks:
 
 Never change the folder structure or rename files created in the setup phase.
 This would break most of the functionality, leading to undesired situations.
@@ -21,7 +21,7 @@ This would break some functionality and potentially lead to some unexpected beha
 Renaming an exercise file before having used it in a final sheet should be harmless, though (on constraint that the solution file is renamed in the same way).
 If you, instead, really need to rename a file that has been used in a final sheet, consider to remove and produce again such a final sheet (after having renamed the exercise **and** the solution file in the same way).
 
-A related remark concerns the usage of Version Control Systems in your `lecture folder` and how to ensure that the `Exercise Handler` properly works on any clone of such folder. You need to make sure that the auxiliary hidden files `.exercises.log` and `.exam.log`, respectively in the `FinalExerciseSheets` and `FinalExams` subfolders, are tracked. To cope with errors due to an incomplete folder structure in some clone of your `lecture folder` it will be, instead, sufficient to run the setup also there, so you will not need to track folders until they stay empty.
+A related remark concerns the usage of Version Control Systems in your `lecture folder` and how to ensure that the `Exercise Handler` properly works on any clone of such folder. You need to make sure that the auxiliary hidden files `.exercises.log` and `.exam.log`, respectively in the `FinalExerciseSheets` and `FinalExams` subfolders, are tracked. To cope with errors due to an incomplete folder structure in some clone of your `lecture folder` it will be, instead, sufficient to run the setup also there, so you will not need to track folders as long as they stay empty.
 
 <a name="setup" />
 
@@ -101,6 +101,16 @@ This functionality could be used alone and the `Exercise Handler` could be a too
 The commands `\hideSignatureColumnInPresenceSheet` and `\hideExercisesColumnInPresenceSheet` in the `TexLocaldefs.tex` file can be used to customise the presence sheet appearance.
 
 The column with the exercise is thought as a way to keep track of the students score or to make the students self-evaluate.
+
+### Exporting the own work and inheriting past work
+
+Despite version `1.0` of the `Exercise Handler` provides the user with a very large and useful set of functionality, it was not possible to automatically pass on the material produced or reuse/continue past work.
+From versions `>1.0` the options `-T` and `-I` are exactly thought to deal with these two tasks.  
+Using `-T`, the own work is exported in two tarballs; one containing only the final sheets as `pdf` and one containing all the files needed to continue or reuse the material in the future.
+Using `-I`, it is possible to inherit past work and setup the "tutorial environment".
+Note that the option `-I` needs a tarball that has to have been previously created via the `-T` option.
+
+Please, remark that passing on your work as hand-made tarball is also possible but anyway discouraged, since it requires more knowledge and possibly work for the heir.
 
 
 <a name="compilationError" />
