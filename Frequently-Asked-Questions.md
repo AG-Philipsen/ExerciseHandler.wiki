@@ -4,6 +4,7 @@
 1. <a href="#cleveref-language">Why doesn't `cleveref` use the language set as option to `babel`?</a>
 1. <a href="#fix-complex">How should I fix a final sheet removing or adding an exercise?</a>
 1. <a href="#date-specification">Is there a way to automatically put dates in the sheet subtitle?</a>
+1. <a href="#no-watermark">Is there a way to delete the watermark from exercise sheets?</a>
 <!--
 1. <a href="#"></a>
 -->
@@ -226,3 +227,16 @@ For the curious reader, here an explanation of the syntax used above in the valu
 * The external double quotation mark `" "` are used to specify a string which contains spaces and to be able to get `bash` syntax in it interpreted as such.
 * The `$(command)` is the bash command substitution syntax. It means, run `command` and put its output there.
 * The rest is simply the usage of the command `date` with the `-d` option and the format specification `+''`.
+
+
+
+<a name="no-watermark" />
+
+### Is there a way to delete the watermark from exercise sheets?
+
+Indeed, yes.
+It is for us a bit sad that you looked for this answer, though. :cry:
+We would appreciate, if you were so kind to let us know why you felt the need to leave out the watermark.
+Maybe, it is just about an adjustment we might do for your use case.  
+If you really want just not to have the watermark, then run the `Exersice Handler` with the `--doNotPrintWatermark` option.
+
